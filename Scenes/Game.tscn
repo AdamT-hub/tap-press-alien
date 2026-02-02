@@ -1,0 +1,218 @@
+[gd_scene load_steps=19 format=3 uid="uid://cj1cx3afkfuus"]
+
+[ext_resource type="Texture2D" uid="uid://b6lkmmd32lyrh" path="res://Assets/Textures/Backgrounds/backgroundForest.png" id="1"]
+[ext_resource type="PackedScene" uid="uid://cdd72146ssryt" path="res://Scenes/Alien.tscn" id="2"]
+[ext_resource type="Script" uid="uid://486gi6k503l6" path="res://Scripts/Game.gd" id="3"]
+[ext_resource type="AudioStream" uid="uid://064n35p1iu1a" path="res://Assets/Sounds/Game Scene Sounds/powerUp8.ogg" id="4"]
+[ext_resource type="AudioStream" uid="uid://bf7befwag0ej6" path="res://Assets/Sounds/Game Scene Sounds/zap1.ogg" id="5"]
+[ext_resource type="FontFile" uid="uid://bxh4mnhtlviyg" path="res://Assets/Fonts/Press_Start_2P/PressStart2P-Regular.ttf" id="6"]
+[ext_resource type="PackedScene" uid="uid://b34ybrovse5al" path="res://Scenes/Obstacle.tscn" id="7"]
+[ext_resource type="Script" uid="uid://cno37t3ak3be5" path="res://Scripts/Generator.gd" id="8"]
+[ext_resource type="Texture2D" uid="uid://buoh4kr5klnqk" path="res://Assets/Textures/Backgrounds/backgroundColorDesert.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://c1vjrlojgxgld" path="res://Assets/Textures/Backgrounds/backgroundColorFall.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://btv482wojdvt4" path="res://Assets/Textures/Backgrounds/backgroundColorGrass.png" id="14"]
+[ext_resource type="Texture2D" uid="uid://daely5sxjag2l" path="res://Assets/Textures/Backgrounds/backgroundCastles.png" id="15"]
+[ext_resource type="Texture2D" uid="uid://6ixmuuwgwss7" path="res://Assets/Textures/Backgrounds/backgroundColorForest.png" id="16"]
+[ext_resource type="AudioStream" uid="uid://dfqd7harx06he" path="res://Assets/Sounds/Game Scene Sounds/zapThreeToneUp.ogg" id="17"]
+
+[sub_resource type="Animation" id="1"]
+resource_name = "BackMove"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackgroundAnim/Background1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-720, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BackgroundAnim/Background2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(720, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../BackgroundAnim/Background1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-32, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../BackgroundAnim/Background2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1024, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BackgroundAnim/Background1:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BackgroundAnim/Background2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1024, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w1wr6"]
+_data = {
+&"BackMove": SubResource("1"),
+&"RESET": SubResource("2")
+}
+
+[sub_resource type="SegmentShape2D" id="3"]
+b = Vector2(576, 0)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("3")
+
+[node name="BackgroundAnim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_w1wr6")
+}
+autoplay = "BackMove"
+
+[node name="Background1" type="Sprite2D" parent="BackgroundAnim"]
+scale = Vector2(0.704, 1.53)
+texture = ExtResource("1")
+centered = false
+
+[node name="Background2" type="Sprite2D" parent="BackgroundAnim"]
+position = Vector2(1024, 0)
+scale = Vector2(0.704, 1.53)
+texture = ExtResource("1")
+centered = false
+
+[node name="Desert" type="Sprite2D" parent="BackgroundAnim"]
+position = Vector2(-656, -784)
+scale = Vector2(0.703, 1.53)
+texture = ExtResource("12")
+
+[node name="Fall" type="Sprite2D" parent="BackgroundAnim"]
+position = Vector2(-1712, -808)
+scale = Vector2(0.703, 1.53)
+texture = ExtResource("13")
+
+[node name="Forest" type="Sprite2D" parent="BackgroundAnim"]
+position = Vector2(-2632, -800)
+scale = Vector2(0.703, 1.53)
+texture = ExtResource("16")
+
+[node name="Castle" type="Sprite2D" parent="BackgroundAnim"]
+position = Vector2(-4496, -768)
+scale = Vector2(0.73, 1.53)
+texture = ExtResource("15")
+
+[node name="Grass" type="Sprite2D" parent="BackgroundAnim"]
+position = Vector2(-3512, -792)
+scale = Vector2(0.73, 1.53)
+texture = ExtResource("14")
+
+[node name="MaxOut" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MaxOut"]
+position = Vector2(0, -2)
+shape = SubResource("3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="MaxOut"]
+position = Vector2(0, 1279)
+shape = SubResource("3")
+
+[node name="Alien" parent="." instance=ExtResource("2")]
+z_index = 1
+position = Vector2(119, 544)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 1.5
+
+[node name="First_Control" type="Node2D" parent="."]
+z_index = 2
+
+[node name="Control" type="Control" parent="First_Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Score" type="Label" parent="First_Control/Control"]
+layout_mode = 0
+offset_left = 311.0
+offset_top = 48.0
+offset_right = 411.0
+offset_bottom = 148.0
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 95
+text = "0"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Sounds" type="Node2D" parent="."]
+
+[node name="SoundScore" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("4")
+
+[node name="SoundHit" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("5")
+
+[node name="Pipes" type="Node2D" parent="."]
+z_index = 2
+
+[node name="Obstacle" parent="Pipes" instance=ExtResource("7")]
+position = Vector2(1207, 500)
+
+[node name="Generator" type="Marker2D" parent="Pipes"]
+position = Vector2(1207, 500)
+script = ExtResource("8")
+
+[node name="Timer" type="Timer" parent="Pipes/Generator"]
+wait_time = 3.0
+autostart = true
+
+[node name="PortalOpen" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17")
+volume_db = 3.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]
+[connection signal="timeout" from="Pipes/Generator/Timer" to="Pipes/Generator" method="_on_Timer_timeout"]

@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3 uid="uid://wndejun12k4y"]
+
+[ext_resource type="FontFile" uid="uid://br10aukw76ps4" path="res://Assets/Fonts/OpenSans-Italic.ttf" id="1_8y847"]
+[ext_resource type="FontFile" uid="uid://bxh4mnhtlviyg" path="res://Assets/Fonts/Press_Start_2P/PressStart2P-Regular.ttf" id="2"]
+[ext_resource type="Script" uid="uid://cn5h1l5mj1e06" path="res://Scripts/BackButton.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://b408sffms2sxc" path="res://Assets/Textures/GUInterface/red_button10.png" id="3_6l1lr"]
+
+[node name="ColorRect" type="ColorRect"]
+offset_top = -3.0
+offset_right = 728.0
+offset_bottom = 1726.0
+color = Color(0.933333, 1, 0.698039, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 1085.0
+offset_right = 718.0
+offset_bottom = 1477.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_8y847")
+theme_override_font_sizes/font_size = 49
+text = "This game was made by
+Adam Tabosa
+using the Godot Engine.
+Godot License
+(https://godotengine.org/license/)"
+
+[node name="BackButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 880.0
+offset_right = 684.0
+offset_bottom = 1046.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.454902, 0, 1, 1)
+theme_override_colors/font_hover_color = Color(0.376471, 0.756863, 0.372549, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 125
+text = "Back"
+icon = ExtResource("3_6l1lr")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3")
+
+[connection signal="pressed" from="BackButton" to="BackButton" method="_on_BackButton_pressed"]

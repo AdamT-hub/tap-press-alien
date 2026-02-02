@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3 uid="uid://b34ybrovse5al"]
+
+[ext_resource type="Script" path="res://Scripts/Obstacle.gd" id="1_1kit2"]
+[ext_resource type="Texture2D" uid="uid://dhg1ub7pdpjvl" path="res://Assets/Textures/Obstacle/rockIceDown.png" id="2_gkpyp"]
+[ext_resource type="Texture2D" uid="uid://23idsa4b1jma" path="res://Assets/Textures/Obstacle/rockIce.png" id="3_ilajx"]
+
+[sub_resource type="SegmentShape2D" id="1"]
+a = Vector2(0, -168)
+b = Vector2(0, 168)
+
+[node name="Obstacle" type="Node2D"]
+modulate = Color(0.662745, 0.427451, 0, 1)
+z_index = 1
+script = ExtResource("1_1kit2")
+
+[node name="RockIceDown" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-48, -726)
+scale = Vector2(4.58796, 4.45409)
+texture = ExtResource("2_gkpyp")
+
+[node name="RockIce" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-56, 763)
+scale = Vector2(4.662, 5.5)
+texture = ExtResource("3_ilajx")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
+position = Vector2(16, 88)
+polygon = PackedVector2Array(0, 24, 56, 584, 80, 584, 112, 976, 144, 992, 176, 1328, -320, 1328, -192, 736, -144, 704, -32, 24)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Area2D"]
+position = Vector2(0, -123)
+scale = Vector2(0.997685, 0.993575)
+polygon = PackedVector2Array(24, -72, 72, -440, 80.1856, -536.447, 104.241, -536.447, 136.316, -842.413, 160.371, -858.516, 200.464, -1140.33, -296.687, -1140.33, -160.371, -657.223, -120.278, -616.964, -8, -72)
+
+[node name="Point" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Point"]
+position = Vector2(80, -19)
+shape = SubResource("1")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]
+[connection signal="body_entered" from="Point" to="." method="_on_Point_body_entered"]

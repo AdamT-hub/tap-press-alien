@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bf7befwag0ej6"
+path="res://.godot/imported/zap1.ogg-8e71e415390a2fbfd086b30cc793512e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Sounds/Game Scene Sounds/zap1.ogg"
+dest_files=["res://.godot/imported/zap1.ogg-8e71e415390a2fbfd086b30cc793512e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

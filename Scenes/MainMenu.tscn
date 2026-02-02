@@ -1,0 +1,549 @@
+[gd_scene load_steps=35 format=3 uid="uid://bd00340735q68"]
+
+[ext_resource type="FontFile" uid="uid://bxh4mnhtlviyg" path="res://Assets/Fonts/Press_Start_2P/PressStart2P-Regular.ttf" id="1"]
+[ext_resource type="Script" uid="uid://dso1dnqf5b5rn" path="res://Scripts/Button.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://tc3scs4iy6vm" path="res://Assets/Textures/GUInterface/blue_button13.png" id="3_l84w7"]
+[ext_resource type="FontFile" uid="uid://pn1lip10yx2u" path="res://Assets/Fonts/OpenSans-Bold.ttf" id="4"]
+[ext_resource type="Script" uid="uid://dj021jrf3osbq" path="res://Scripts/Settings.gd" id="5"]
+[ext_resource type="Texture2D" uid="uid://b408sffms2sxc" path="res://Assets/Textures/GUInterface/red_button10.png" id="5_0ghak"]
+[ext_resource type="FontFile" uid="uid://cafew3khnkqci" path="res://Assets/Fonts/OpenSans-ExtraBold.ttf" id="6_qa5dn"]
+[ext_resource type="Texture2D" uid="uid://dfimnnr1ouwqc" path="res://Assets/Textures/Aliens/shipGreen_manned.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://c1unqk5y7t4ry" path="res://Assets/Textures/Aliens/Alien_With_Beam.png" id="9"]
+[ext_resource type="Script" uid="uid://bs1whny1gju4u" path="res://Scripts/highscoremainmenu.gd" id="9_lgh6q"]
+[ext_resource type="Script" uid="uid://cegtv18jkuomc" path="res://Scripts/Planet01.gd" id="10"]
+[ext_resource type="Texture2D" uid="uid://cn3nbx71g4au7" path="res://Assets/Textures/Aliens/planet01.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://0njsv65xc7g0" path="res://Assets/Textures/Aliens/Untitled (1).png" id="12"]
+[ext_resource type="AudioStream" uid="uid://dc554nfqopgga" path="res://Assets/Sounds/Alien Sounds/alien_takeoff_main_menu.wav" id="13"]
+[ext_resource type="Script" uid="uid://0ai08am6sedi" path="res://Scripts/LinkButton2.gd" id="14"]
+[ext_resource type="Script" uid="uid://deqntvve5mwm1" path="res://Scripts/Popup.gd" id="14_p00la"]
+[ext_resource type="Script" uid="uid://dl6qwnel43wg4" path="res://Scripts/LinkButton.gd" id="15"]
+[ext_resource type="FontFile" uid="uid://b5gk6snby31ja" path="res://Assets/Fonts/SpecificUse/OpenSans_SemiCondensed-ExtraBoldItalic.ttf" id="20"]
+
+[sub_resource type="Animation" id="1"]
+resource_name = "ChangeColor"
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4, 6, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.0627451, 0.14902, 0.352941, 1), Color(0.219608, 0.0627451, 0.352941, 1), Color(0.352941, 0.0784314, 0.0784314, 1), Color(0.662745, 0.388235, 0, 1), Color(0.0627451, 0.14902, 0.352941, 1)]
+}
+
+[sub_resource type="Animation" id="2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rsiib"]
+_data = {
+&"ChangeColor": SubResource("1"),
+&"RESET": SubResource("2")
+}
+
+[sub_resource type="Animation" id="10"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.415686, 0.603922, 0.898039, 1)]
+}
+
+[sub_resource type="Animation" id="11"]
+resource_name = "RGBNumber"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 3, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.415686, 0.603922, 0.898039, 1), Color(0.415686, 0.796078, 0.898039, 1), Color(0.239216, 0.509804, 0.941176, 1), Color(0.415686, 0.603922, 0.898039, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8eq7y"]
+_data = {
+&"RESET": SubResource("10"),
+&"RGBNumber": SubResource("11")
+}
+
+[sub_resource type="Animation" id="12"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(89, 410)]
+}
+
+[sub_resource type="Animation" id="13"]
+resource_name = "TapTest"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(89, 410), Vector2(89, 99), Vector2(89, 410)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m5a1o"]
+_data = {
+&"RESET": SubResource("12"),
+&"TapTest": SubResource("13")
+}
+
+[sub_resource type="Animation" id="14"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(629, 99)]
+}
+
+[sub_resource type="Animation" id="15"]
+resource_name = "TapTest2"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(629, 99), Vector2(629, 410), Vector2(629, 99)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dlgsa"]
+_data = {
+&"RESET": SubResource("14"),
+&"TapTest2": SubResource("15")
+}
+
+[sub_resource type="FontFile" id="16"]
+fallbacks = Array[Font]([ExtResource("20")])
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/16/0/kerning_overrides/16/0 = Vector2(0, 0)
+cache/0/16/0/kerning_overrides/65/0 = Vector2(0, 0)
+cache/0/65/0/ascent = 0.0
+cache/0/65/0/descent = 0.0
+cache/0/65/0/underline_position = 0.0
+cache/0/65/0/underline_thickness = 0.0
+cache/0/65/0/scale = 1.0
+cache/0/65/0/kerning_overrides/16/0 = Vector2(0, 0)
+cache/0/65/0/kerning_overrides/65/0 = Vector2(0, 0)
+
+[sub_resource type="FontFile" id="21"]
+fallbacks = Array[Font]([ExtResource("20")])
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/16/0/kerning_overrides/16/0 = Vector2(0, 0)
+cache/0/16/0/kerning_overrides/65/0 = Vector2(0, 0)
+cache/0/65/0/ascent = 0.0
+cache/0/65/0/descent = 0.0
+cache/0/65/0/underline_position = 0.0
+cache/0/65/0/underline_thickness = 0.0
+cache/0/65/0/scale = 1.0
+cache/0/65/0/kerning_overrides/16/0 = Vector2(0, 0)
+cache/0/65/0/kerning_overrides/65/0 = Vector2(0, 0)
+
+[sub_resource type="FontFile" id="20"]
+fallbacks = Array[Font]([ExtResource("20")])
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/16/0/kerning_overrides/16/0 = Vector2(0, 0)
+cache/0/16/0/kerning_overrides/75/0 = Vector2(0, 0)
+cache/0/75/0/ascent = 0.0
+cache/0/75/0/descent = 0.0
+cache/0/75/0/underline_position = 0.0
+cache/0/75/0/underline_thickness = 0.0
+cache/0/75/0/scale = 1.0
+cache/0/75/0/kerning_overrides/16/0 = Vector2(0, 0)
+cache/0/75/0/kerning_overrides/75/0 = Vector2(0, 0)
+
+[sub_resource type="FontFile" id="19"]
+fallbacks = Array[Font]([ExtResource("1")])
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/16/0/kerning_overrides/16/0 = Vector2(0, 0)
+cache/0/16/0/kerning_overrides/50/0 = Vector2(0, 0)
+cache/0/50/0/ascent = 0.0
+cache/0/50/0/descent = 0.0
+cache/0/50/0/underline_position = 0.0
+cache/0/50/0/underline_thickness = 0.0
+cache/0/50/0/scale = 1.0
+cache/0/50/0/kerning_overrides/16/0 = Vector2(0, 0)
+cache/0/50/0/kerning_overrides/50/0 = Vector2(0, 0)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainMenu" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 728.0
+offset_bottom = 1729.0
+color = Color(1, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MainMenu"]
+libraries = {
+&"": SubResource("AnimationLibrary_rsiib")
+}
+autoplay = "ChangeColor"
+
+[node name="Play" type="Button" parent="MainMenu"]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 873.0
+offset_right = 558.0
+offset_bottom = 1000.0
+scale = Vector2(1.1, 1.1)
+theme_override_colors/font_color = Color(0.337387, 0.692158, 0.385199, 1)
+theme_override_colors/font_pressed_color = Color(0.12549, 0.0509804, 0.572549, 1)
+theme_override_colors/font_hover_color = Color(0.137255, 0.784314, 0.909804, 1)
+theme_override_fonts/font = ExtResource("1")
+theme_override_font_sizes/font_size = 75
+text = "PLAY"
+icon = ExtResource("3_l84w7")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("2")
+
+[node name="Settings" type="Button" parent="MainMenu"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 1321.0
+offset_right = 663.0
+offset_bottom = 1465.0
+theme_override_colors/font_color = Color(0.337387, 0.692158, 0.385199, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0.717647, 1)
+theme_override_colors/font_hover_color = Color(0.337255, 1, 0.596078, 1)
+theme_override_fonts/font = ExtResource("1")
+theme_override_font_sizes/font_size = 60
+text = "SETTINGS"
+icon = ExtResource("5_0ghak")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("5")
+
+[node name="HighScore" type="Label" parent="MainMenu"]
+layout_mode = 0
+offset_left = -40.0
+offset_top = 1041.0
+offset_right = 350.0
+offset_bottom = 1169.0
+scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("6_qa5dn")
+theme_override_font_sizes/font_size = 35
+text = "High Score"
+horizontal_alignment = 1
+
+[node name="HighScoreNumber" type="Label" parent="MainMenu/HighScore"]
+layout_mode = 0
+offset_left = 139.5
+offset_top = 34.0
+offset_right = 247.5
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(0.415686, 0.603922, 0.898039, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 85
+text = "0"
+horizontal_alignment = 1
+script = ExtResource("9_lgh6q")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MainMenu/HighScore/HighScoreNumber"]
+libraries = {
+&"": SubResource("AnimationLibrary_8eq7y")
+}
+autoplay = "RGBNumber"
+
+[node name="Label1" type="Label" parent="MainMenu"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 48.0
+offset_right = 744.0
+offset_bottom = 481.0
+theme_override_colors/font_color = Color(0.00392157, 1, 0.882353, 1)
+theme_override_colors/font_shadow_color = Color(0.254902, 0.992157, 0.152941, 1)
+theme_override_colors/font_outline_color = Color(0.0901961, 0.164706, 0.933333, 1)
+theme_override_fonts/font = ExtResource("1")
+theme_override_font_sizes/font_size = 90
+text = "Tap!"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MainMenu"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 221.0
+offset_right = 744.0
+offset_bottom = 654.0
+theme_override_colors/font_color = Color(0.00392157, 1, 0.882353, 1)
+theme_override_colors/font_shadow_color = Color(0.254902, 0.992157, 0.152941, 1)
+theme_override_colors/font_outline_color = Color(0.0901961, 0.164706, 0.933333, 1)
+theme_override_fonts/font = ExtResource("1")
+theme_override_font_sizes/font_size = 90
+text = "Press!"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="MainMenu"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 382.0
+offset_right = 744.0
+offset_bottom = 815.0
+theme_override_colors/font_color = Color(0.00392157, 1, 0.882353, 1)
+theme_override_colors/font_shadow_color = Color(0.254902, 0.992157, 0.152941, 1)
+theme_override_colors/font_outline_color = Color(0.0901961, 0.164706, 0.933333, 1)
+theme_override_fonts/font = ExtResource("1")
+theme_override_font_sizes/font_size = 90
+text = "Alien!"
+horizontal_alignment = 1
+
+[node name="Alien1" type="Sprite2D" parent="."]
+position = Vector2(89, 410)
+texture = ExtResource("8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Alien1"]
+libraries = {
+&"": SubResource("AnimationLibrary_m5a1o")
+}
+autoplay = "TapTest"
+
+[node name="Alien2" type="Sprite2D" parent="."]
+position = Vector2(629, 99)
+texture = ExtResource("9")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Alien2"]
+libraries = {
+&"": SubResource("AnimationLibrary_dlgsa")
+}
+autoplay = "TapTest2"
+
+[node name="Planet01" type="Sprite2D" parent="."]
+position = Vector2(368, 729)
+rotation = -0.00190881
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("11")
+script = ExtResource("10")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Planet01"]
+stream = ExtResource("13")
+
+[node name="Planet2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(416, 609)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("12")
+
+[node name="Window" type="Window" parent="."]
+oversampling_override = 1.0
+position = Vector2i(19, 0)
+size = Vector2i(676, 1040)
+visible = false
+transient = true
+exclusive = true
+borderless = true
+popup_window = true
+script = ExtResource("14_p00la")
+
+[node name="ColorRect" type="ColorRect" parent="Window"]
+offset_right = 676.0
+offset_bottom = 1040.0
+color = Color(0.124486, 0.528137, 0.598076, 1)
+
+[node name="explanation" type="Label" parent="Window/ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 89.0
+offset_right = -37.0
+offset_bottom = -519.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 29
+text = "(click on the words Terms Of Use
+and Privacy Policy to see them) (if
+you are under the age of digital consent
+in your country inform your parent
+or guardian to review these policies)"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="Window/ColorRect"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 8.0
+offset_right = 551.0
+offset_bottom = 91.0
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 60
+text = "DO YOU AGREE:"
+
+[node name="Privacy Policy" type="CheckBox" parent="Window/ColorRect"]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 629.0
+offset_right = 552.0
+offset_bottom = 741.0
+focus_mode = 1
+theme_override_colors/font_color = Color(0.898039, 0.254902, 0.0627451, 1)
+theme_override_fonts/font = SubResource("16")
+theme_override_font_sizes/font_size = 65
+text = "Privacy Policy"
+flat = true
+
+[node name="Terms Of Use" type="CheckBox" parent="Window/ColorRect"]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 493.0
+offset_right = 498.0
+offset_bottom = 606.0
+focus_mode = 1
+theme_override_colors/font_color = Color(0.898039, 0.254902, 0.0627451, 1)
+theme_override_fonts/font = SubResource("21")
+theme_override_font_sizes/font_size = 65
+text = "Terms of Use"
+flat = true
+
+[node name="LinkButton2" type="LinkButton" parent="Window/ColorRect"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 387.0
+offset_right = 622.0
+offset_bottom = 490.0
+focus_mode = 2
+theme_override_fonts/font = SubResource("20")
+theme_override_font_sizes/font_size = 75
+text = "PRIVACY POLICY"
+script = ExtResource("14")
+
+[node name="Continue" type="Button" parent="Window/ColorRect"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 975.0
+offset_right = 542.0
+offset_bottom = 1033.0
+theme_override_colors/font_color = Color(0.0431373, 1, 0.129412, 1)
+theme_override_colors/font_disabled_color = Color(0.207843, 0.203922, 0.2, 1)
+theme_override_fonts/font = SubResource("19")
+theme_override_font_sizes/font_size = 50
+disabled = true
+text = "CONTINUE"
+flat = true
+
+[node name="LinkButton" type="LinkButton" parent="Window/ColorRect"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 310.0
+offset_right = 579.0
+offset_bottom = 413.0
+theme_override_fonts/font = SubResource("20")
+theme_override_font_sizes/font_size = 75
+text = "TERMS OF USE"
+script = ExtResource("15")
+
+[node name="EEACheck" type="CheckButton" parent="Window/ColorRect"]
+layout_mode = 0
+offset_left = -7.0
+offset_top = 828.0
+offset_right = 683.0
+offset_bottom = 941.0
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 25
+text = "I (the user or parent/guardian on behalf of a child)
+am in the EEA, UK, or Switzerland (this is asked to
+comply with privacy laws such as the EU/EEA GDPR)"
+flat = true
+
+[node name="EEALabel" type="Label" parent="Window/ColorRect"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 745.0
+offset_right = 544.0
+offset_bottom = 794.0
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 35
+text = "EEA, UK, or Switzerland:"
+
+[connection signal="pressed" from="MainMenu/Play" to="MainMenu/Play" method="_on_Button_pressed"]
+[connection signal="pressed" from="MainMenu/Play" to="Planet01" method="_on_Play_pressed"]
+[connection signal="pressed" from="MainMenu/Settings" to="MainMenu/Settings" method="_on_Settings_pressed"]
+[connection signal="toggled" from="Window/ColorRect/Privacy Policy" to="Window" method="_on_Privacy_Policy_toggled"]
+[connection signal="toggled" from="Window/ColorRect/Terms Of Use" to="Window" method="_on_Terms_Of_Use_toggled"]
+[connection signal="pressed" from="Window/ColorRect/LinkButton2" to="Window/ColorRect/LinkButton2" method="_on_LinkButton2_pressed"]
+[connection signal="pressed" from="Window/ColorRect/Continue" to="Window" method="_on_Continue_pressed"]
+[connection signal="pressed" from="Window/ColorRect/LinkButton" to="Window/ColorRect/LinkButton" method="_on_LinkButton_pressed"]
+[connection signal="toggled" from="Window/ColorRect/EEACheck" to="Window" method="_on_eea_check_toggled"]
